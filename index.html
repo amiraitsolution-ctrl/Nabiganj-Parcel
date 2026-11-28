@@ -266,7 +266,7 @@ nav .r .btn{border-radius:12px;padding:9px 15px}
 <nav>
 <a class="logo" href="#home"><span class="brand-bn">নবীগঞ্জ পার্সেল</span><span class="brand-en">Nabiganj Parcel</span></a>
 <div class="l" id="nv"><a href="#track" data-t="nT"></a><a href="#rates" data-t="nR"></a><a href="#coverage" data-t="nC"></a><a href="#business" data-t="nB"></a><a href="#about" data-t="nA"></a><a href="#contact" data-t="nK"></a></div>
-<div class="r"><button class="btn o" id="lg" aria-label="Language">EN</button><a class="btn o" href="#login" data-t="si"></a><a class="btn g" href="#register" data-t="bm"></a></div>
+<div class="r"><button class="btn o" id="lg" aria-label="Language">EN</button><a class="btn o" href="login.html" data-t="si"></a><a class="btn g" href="#register" data-t="bm"></a></div>
 </nav>
 <div class="wrap">
 
@@ -327,7 +327,7 @@ nav .r .btn{border-radius:12px;padding:9px 15px}
 <section><form class="f" data-m="rg"><input data-p="bn" aria-label="Business"><input data-p="yn" aria-label="Name"><input data-p="mb" inputmode="tel" aria-label="Mobile">
 <label data-t="cb"></label><div class="opts" data-g="ch"><button type="button" class="opt" data-v="sms">SMS</button><button type="button" class="opt" data-v="wa">WhatsApp</button><button type="button" class="opt" data-v="em"><span data-t="em"></span></button></div>
 <input data-p="em" aria-label="Email"><input data-p="pa" aria-label="Pickup"><input type="password" data-p="pw" aria-label="Password"><input type="password" data-p="pw2" aria-label="Confirm"><label data-t="pwh"></label>
-<label data-t="tc"></label><button class="btn g" data-t="cn"></button><div class="msg"></div><div class="hint"><span data-t="am"></span> <a href="#login" data-t="si"></a></div></form></section>
+<label data-t="tc"></label><button class="btn g" data-t="cn"></button><div class="msg"></div><div class="hint"><span data-t="am"></span> <a href="login.html" data-t="si"></a></div></form></section>
 <section><h2 data-t="wh"></h2><div class="steps"><div><b data-t="r1"></b><span data-t="r1d"></span></div><div><b data-t="r2"></b><span data-t="r2d"></span></div><div><b data-t="r3"></b><span data-t="r3d"></span></div></div></section></div>
 
 <div class="v" id="v-login"><div class="ph"><h1 data-t="si"></h1><p data-t="lgs"></p></div>
@@ -335,7 +335,7 @@ nav .r .btn{border-radius:12px;padding:9px 15px}
 
 <footer><div class="fg"><div><h5><span class="brand-bn">নবীগঞ্জ পার্সেল</span><span class="brand-en">Nabiganj Parcel</span></h5><span data-t="ft1"></span></div>
 <div><h5 data-t="fs"></h5><a href="#track" data-t="nT"></a><a href="#rates" data-t="nR"></a><a href="#coverage" data-t="nC"></a></div>
-<div><h5 data-t="fb"></h5><a href="#register" data-t="rg3"></a><a href="#login" data-t="si"></a><a href="#business" data-t="nB"></a></div>
+<div><h5 data-t="fb"></h5><a href="#register" data-t="rg3"></a><a href="login.html" data-t="si"></a><a href="#business" data-t="nB"></a></div>
 <div><h5 data-t="fc"></h5><a href="#about" data-t="nA"></a><a href="#contact" data-t="nK"></a></div>
 <div><h5 data-t="fo"></h5><span data-t="oad"></span></div></div><p data-t="ft2"></p></footer>
 </div>
@@ -571,7 +571,7 @@ window.onhashchange=route;apply();route();reveal();
 
 
 /* ── Role-based business access ── */
-(function(){var v=document.getElementById('v-business');if(!v)return;var shell=v.querySelector('.dashboard-shell'),rider=v.querySelector('.rider-view'),merchant=v.querySelector('.merchant-view'),tabs=v.querySelector('.dash-tabs'),gate=document.createElement('div');gate.className='role-access-gate';gate.innerHTML='<div class="gate-icon">🔐</div><h3>Dashboard দেখতে লগইন করুন</h3><p>Merchant, Rider এবং Manager-এর dashboard আলাদা। আপনার role দিয়ে লগইন করলে শুধু আপনার প্রয়োজনীয় অংশ দেখা যাবে।</p><a href="#login">লগইন করুন</a>';v.appendChild(gate);var lo=document.createElement('button');lo.className='dashboard-logout';lo.id='bizLogout';lo.style.cssText='display:none;margin:12px 0 0;padding:8px 14px;font-size:12px';lo.textContent='Logout';lo.onclick=function(){try{localStorage.removeItem('nxLoggedIn');localStorage.removeItem('nxRole');localStorage.removeItem('nxAuthV3')}catch(e){}location.hash='#login'};v.querySelector('.ph').appendChild(lo);function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}function refresh(){var logged=get('nxAuthV3','')==='1',role=get('nxRole','');if(!logged){if(shell)shell.classList.add('role-locked');if(rider)rider.classList.add('role-locked');if(merchant)merchant.classList.add('role-locked');if(tabs)tabs.classList.add('role-locked');gate.style.display='block';lo.style.display='none';return}gate.style.display='none';lo.style.display='inline-block';if(tabs)tabs.classList.add('role-locked');if(shell)shell.classList.toggle('role-locked',role!=='manager');if(rider)rider.classList.toggle('role-locked',role!=='rider');if(merchant)merchant.classList.toggle('role-locked',role!=='merchant')}refresh();addEventListener('hashchange',refresh);document.addEventListener('click',function(e){if(e.target.closest('.dashboard-logout'))setTimeout(refresh,0)});})();
+(function(){var v=document.getElementById('v-business');if(!v)return;var shell=v.querySelector('.dashboard-shell'),rider=v.querySelector('.rider-view'),merchant=v.querySelector('.merchant-view'),tabs=v.querySelector('.dash-tabs'),gate=document.createElement('div');gate.className='role-access-gate';gate.innerHTML='<div class="gate-icon">🔐</div><h3>Dashboard দেখতে লগইন করুন</h3><p>Merchant, Rider এবং Manager-এর dashboard আলাদা। আপনার role দিয়ে লগইন করলে শুধু আপনার প্রয়োজনীয় অংশ দেখা যাবে।</p><a href="login.html">লগইন করুন</a>';v.appendChild(gate);var lo=document.createElement('button');lo.className='dashboard-logout';lo.id='bizLogout';lo.style.cssText='display:none;margin:12px 0 0;padding:8px 14px;font-size:12px';lo.textContent='Logout';lo.onclick=function(){try{localStorage.removeItem('nxLoggedIn');localStorage.removeItem('nxRole');localStorage.removeItem('nxAuthV3')}catch(e){}location.hash='#login'};v.querySelector('.ph').appendChild(lo);function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}function refresh(){var logged=get('nxAuthV3','')==='1',role=get('nxRole','');if(!logged){if(shell)shell.classList.add('role-locked');if(rider)rider.classList.add('role-locked');if(merchant)merchant.classList.add('role-locked');if(tabs)tabs.classList.add('role-locked');gate.style.display='block';lo.style.display='none';return}gate.style.display='none';lo.style.display='inline-block';if(tabs)tabs.classList.add('role-locked');if(shell)shell.classList.toggle('role-locked',role!=='manager');if(rider)rider.classList.toggle('role-locked',role!=='rider');if(merchant)merchant.classList.toggle('role-locked',role!=='merchant')}refresh();addEventListener('hashchange',refresh);document.addEventListener('click',function(e){if(e.target.closest('.dashboard-logout'))setTimeout(refresh,0)});})();
 
 
 /* ── Enhanced login behavior ── */
