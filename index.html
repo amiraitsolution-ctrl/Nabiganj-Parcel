@@ -237,6 +237,29 @@ section h2::before{background:var(--accent);box-shadow:0 0 0 5px rgba(19,166,166
 .static-forgot{margin:10px auto 0;text-align:center}.static-forgot button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}.static-recovery{display:none;margin:10px auto 0;max-width:440px;padding:13px;border:1px solid rgba(19,166,166,.2);border-radius:14px;background:rgba(19,166,166,.07)}.static-recovery.open{display:block}.static-recovery p{margin:0 0 8px;color:var(--mute);font-size:11px}.static-recovery-row{display:flex;gap:6px}.static-recovery-row input{padding:8px 9px;font-size:12px}.static-recovery-row button{border:0;border-radius:9px;padding:8px 10px;background:var(--navy);color:#fff;font:inherit;font-size:11px;font-weight:700;cursor:pointer}.static-recovery-msg{margin:7px 0 0;color:var(--ok);font-size:10px}
 .brand-en{display:none}html[lang="en"] .brand-bn{display:none}html[lang="en"] .brand-en{display:inline}
 </style>
+
+<style id="np-smart-navigation">
+/* Navigation polish: keep the existing public homepage structure and brand styling. */
+nav{gap:10px 14px}
+nav .l{align-items:center;gap:6px;padding:3px 0}
+nav .l a{padding:8px 11px;border-radius:10px;transition:background .2s,color .2s}
+nav .l a:hover,nav .l a.on{background:var(--soft);color:var(--accent);font-weight:700}
+nav .r{align-items:center;gap:8px}
+nav .r .btn{border-radius:12px;padding:9px 15px}
+@media(min-width:760px){nav .l{width:auto;overflow:visible}nav .r{margin-left:auto}}
+@media(max-width:759px){nav{gap:8px}nav .l{order:3;width:100%;padding:5px 0 2px;scrollbar-width:none}nav .l::-webkit-scrollbar{display:none}nav .l a{flex:0 0 auto;font-size:13px;padding:7px 10px}nav .r{margin-left:auto}nav .r .btn{padding:7px 10px;font-size:12px}}
+/* Dashboard quick navigation */
+.np-quicknav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:17px;background:var(--card);box-shadow:0 7px 24px rgba(9,43,67,.055)}
+.np-quicknav-label{font-size:11px;font-weight:700;color:var(--mute);padding:0 5px}
+.np-quicknav button{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:11px;padding:9px 12px;background:var(--soft);color:var(--fg);font:600 12px inherit;cursor:pointer;transition:.2s}
+.np-quicknav button:hover,.np-quicknav button.active{background:linear-gradient(135deg,#e7f8f5,#fff8e9);border-color:var(--accent);color:var(--navy);transform:translateY(-1px)}
+.np-quicknav button span{font-size:15px}
+.np-card{scroll-margin-top:100px;transition:border-color .2s,box-shadow .2s}
+.np-card.np-focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(19,166,166,.10),var(--shadow-sm)}
+.np-role{box-shadow:0 4px 14px rgba(9,43,67,.04)}
+.np-role.active{background:linear-gradient(145deg,#e7f8f5,#fff8e9);border-color:var(--accent)}
+@media(max-width:600px){.np-quicknav{gap:6px;padding:9px}.np-quicknav-label{width:100%;padding:0 3px 3px}.np-quicknav button{flex:1 1 calc(33.333% - 6px);justify-content:center;padding:9px 7px;font-size:11px}}
+</style>
 </head>
 <body>
 <div class="tick" aria-label="Headlines"><div id="tk"></div></div>
@@ -594,5 +617,36 @@ window.onhashchange=route;apply();route();reveal();
 })();
 </script>
 
+
+<script id="np-smart-dashboard-nav">
+(function(){
+ const root=document.querySelector('#v-business .np-workspace');
+ if(!root || root.querySelector('.np-quicknav')) return;
+ const menu=document.createElement('nav');
+ menu.className='np-quicknav';
+ menu.setAttribute('aria-label','Dashboard quick navigation');
+ menu.innerHTML='<span class="np-quicknav-label">দ্রুত মেনু</span><button type="button" class="active" data-jump="overview"><span>⌂</span> ওভারভিউ</button><button type="button" data-jump="orders"><span>▤</span> অর্ডার</button><button type="button" data-jump="finance"><span>৳</span> COD ও হিসাব</button><button type="button" data-jump="team"><span>♙</span> টিম</button><button type="button" data-jump="support"><span>✦</span> সহায়তা</button>';
+ const rolebar=root.querySelector('.np-rolebar');
+ if(rolebar) rolebar.insertAdjacentElement('afterend',menu);
+ const terms={
+  orders:['পার্সেল','বুকিং','ডেলিভারি রুট','সাম্প্রতিক'],
+  finance:['আর্থিক','পেমেন্ট','ক্যাশ','সেটেলমেন্ট'],
+  team:['রাইডার','মার্চেন্ট'],
+  support:['সহায়তা','অভিযোগ']
+ };
+ menu.addEventListener('click',function(e){
+  const btn=e.target.closest('button[data-jump]'); if(!btn)return;
+  menu.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===btn));
+  const key=btn.dataset.jump;
+  if(key==='overview'){root.querySelector('.np-rolebar').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const panel=root.querySelector('.np-panel.active'); if(!panel)return;
+  const words=terms[key]||[];
+  const cards=[...panel.querySelectorAll('.np-card')];
+  const target=cards.find(card=>words.some(word=>card.textContent.includes(word)));
+  if(target){target.classList.add('np-focus');target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.classList.remove('np-focus'),1500);}
+  else {const note=panel.querySelector('.np-note');if(note){note.textContent='এই ড্যাশবোর্ডে এই বিভাগের তথ্য এখনো ডেমো হিসেবে যোগ করা হয়নি।';note.scrollIntoView({behavior:'smooth',block:'center'});}}
+ });
+})();
+</script>
 </body>
 </html>
