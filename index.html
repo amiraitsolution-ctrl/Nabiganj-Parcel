@@ -236,6 +236,31 @@ section h2::before{background:var(--accent);box-shadow:0 0 0 5px rgba(19,166,166
 
 .static-forgot{margin:10px auto 0;text-align:center}.static-forgot button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}.static-recovery{display:none;margin:10px auto 0;max-width:440px;padding:13px;border:1px solid rgba(19,166,166,.2);border-radius:14px;background:rgba(19,166,166,.07)}.static-recovery.open{display:block}.static-recovery p{margin:0 0 8px;color:var(--mute);font-size:11px}.static-recovery-row{display:flex;gap:6px}.static-recovery-row input{padding:8px 9px;font-size:12px}.static-recovery-row button{border:0;border-radius:9px;padding:8px 10px;background:var(--navy);color:#fff;font:inherit;font-size:11px;font-weight:700;cursor:pointer}.static-recovery-msg{margin:7px 0 0;color:var(--ok);font-size:10px}
 .brand-en{display:none}html[lang="en"] .brand-bn{display:none}html[lang="en"] .brand-en{display:inline}
+
+/* Premium responsive navigation refinement */
+nav{min-height:72px;padding:12px clamp(14px,3vw,34px);gap:14px 18px;border-bottom:1px solid rgba(19,166,166,.18);box-shadow:0 10px 30px rgba(9,43,67,.07)}
+nav .l{align-items:center;gap:clamp(10px,1.5vw,22px)}
+nav .l a{position:relative;padding:9px 2px;font-weight:600;transition:color .2s,transform .2s}
+nav .l a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:right .25s}
+nav .l a:hover{color:var(--accent);transform:translateY(-1px)}
+nav .l a:hover::after,nav .l a:focus-visible::after{right:0}
+nav .r{align-items:center;gap:9px}
+nav .r .btn{min-height:40px;padding:9px 15px;border-radius:12px}
+.nav-toggle{display:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 12px;font:700 13px inherit;box-shadow:var(--shadow-sm);cursor:pointer}
+.nav-toggle:focus-visible,nav a:focus-visible{outline:3px solid rgba(19,166,166,.28);outline-offset:3px}
+@media(max-width:759px){
+ nav{min-height:64px;gap:8px;padding:9px 12px}
+ .nav-toggle{display:inline-flex;align-items:center;gap:7px;order:2;margin-left:auto}
+ nav .r{order:3;margin-left:0;gap:6px}
+ nav .r .btn{min-height:37px;padding:7px 10px;font-size:12px}
+ nav .l{display:none;order:4;width:100%;margin:0;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);white-space:normal;overflow:visible;flex-direction:column;align-items:stretch;gap:2px}
+ nav.menu-open .l{display:flex;animation:navDrop .22s ease both}
+ nav .l a{padding:10px 12px;border-radius:10px}
+ nav .l a:hover{background:var(--soft);transform:none}
+ nav .l a::after{display:none}
+}
+@keyframes navDrop{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@media(max-width:390px){.logo{font-size:16px}.logo .brand-en{font-size:9px}.nav-toggle{padding:8px 9px}nav .r .btn{padding:7px 8px;font-size:11px}}
 </style>
 
 <style id="np-smart-navigation">
@@ -265,7 +290,7 @@ nav .r .btn{border-radius:12px;padding:9px 15px}
 <div class="tick" aria-label="Headlines"><div id="tk"></div></div>
 <nav>
 <a class="logo" href="#home"><span class="brand-bn">নবীগঞ্জ পার্সেল</span><span class="brand-en">Nabiganj Parcel</span></a>
-<div class="l" id="nv"><a href="#track" data-t="nT"></a><a href="#rates" data-t="nR"></a><a href="#coverage" data-t="nC"></a><a href="business.html" data-t="nB"></a><a href="#about" data-t="nA"></a><a href="#contact" data-t="nK"></a></div>
+<button class="nav-toggle" id="navToggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰ <span>মেনু</span></button><div class="l" id="nv"><a href="#track" data-t="nT"></a><a href="#rates" data-t="nR"></a><a href="#coverage" data-t="nC"></a><a href="business.html" data-t="nB"></a><a href="#about" data-t="nA"></a><a href="#contact" data-t="nK"></a></div>
 <div class="r"><button class="btn o" id="lg" aria-label="Language">EN</button><a class="btn o" href="login.html" data-t="si"></a><a class="btn g" href="#register" data-t="bm"></a></div>
 </nav>
 <div class="wrap">
@@ -646,6 +671,18 @@ window.onhashchange=route;apply();route();reveal();
   if(target){target.classList.add('np-focus');target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.classList.remove('np-focus'),1500);}
   else {const note=panel.querySelector('.np-note');if(note){note.textContent='এই ড্যাশবোর্ডে এই বিভাগের তথ্য এখনো ডেমো হিসেবে যোগ করা হয়নি।';note.scrollIntoView({behavior:'smooth',block:'center'});}}
  });
+})();
+</script>
+
+<script id="np-premium-navigation">
+(function(){
+ const nav=document.querySelector('body > nav'),toggle=document.getElementById('navToggle'),links=document.getElementById('nv');
+ if(!nav||!toggle||!links)return;
+ function close(){nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>মেনু</span>'}
+ toggle.addEventListener('click',function(){const open=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.innerHTML=open?'✕ <span>বন্ধ</span>':'☰ <span>মেনু</span>'});
+ links.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ window.addEventListener('resize',function(){if(window.innerWidth>759)close()});
 })();
 </script>
 </body>
